@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Penemuan Inti Atom - UIN SGD Bandung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for scientific notation -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Glowing effects matching Botanical Theme (Yellow, Pink, White, Green) */
+        .yellow-glow {
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+        .pink-glow {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+        }
+        .green-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+        /* Custom scrollbar matching palette */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbcfe8; /* light pink */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f472b6; /* darker pink */
+        }
+    </style>
+</head>
+<body class="bg-emerald-50/20 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ================= TOP NAVIGATION ================= -->
+    <header class="sticky top-0 z-40 w-full border-b border-emerald-100 bg-white/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Atom Spinning Icon with Golden-Green Ring -->
+                <div class="bg-emerald-600 text-yellow-300 p-2.5 rounded-2xl shadow-lg flex items-center justify-center border-2 border-pink-200">
+                    <i class="fa-solid fa-atom text-xl animate-spin" style="animation-duration: 6s;"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-emerald-950 tracking-tight flex items-center gap-1.5">
+                        LMS Inti Atom <span class="text-pink-500 font-bold text-[10px] bg-pink-100 px-2 py-0.5 rounded-full border border-pink-200">AI for Ed</span>
+                    </h1>
+                    <p class="text-[9px] text-emerald-700 font-bold uppercase tracking-wider">UIN Sunan Gunung Djati Bandung</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-1">
+                <button onclick="switchTab('dashboard')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-emerald-700 bg-emerald-50 border border-emerald-200/50" id="btn-dashboard">
+                    <i class="fa-solid fa-house mr-1.5 text-pink-500"></i> Dashboard
+                </button>
+                <button onclick="switchTab('materi')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/50" id="btn-materi">
+                    <i class="fa-solid fa-book-open mr-1.5 text-emerald-500"></i> Materi
+                </button>
+                <button onclick="switchTab('simulasi')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/50" id="btn-simulasi">
+                    <i class="fa-solid fa-flask-vial mr-1.5 text-yellow-500"></i> Simulasi
+                </button>
+                <button onclick="switchTab('assessment')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/50" id="btn-assessment">
+                    <i class="fa-solid fa-pen-to-square mr-1.5 text-pink-500"></i> Asesmen
+                </button>
+                <button onclick="switchTab('tanya-ai')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/50" id="btn-tanya-ai">
+                    <i class="fa-solid fa-robot mr-1.5 text-emerald-500 animate-pulse"></i> Tanya AI
+                </button>
+            </nav>
+
+            <!-- User Badge -->
+            <div class="flex items-center space-x-2.5 bg-yellow-100/80 px-3 py-1.5 rounded-2xl border border-yellow-300">
+                <div class="w-7 h-7 rounded-xl bg-pink-500 text-white flex items-center justify-center font-black text-xs shadow-sm">
+                    TA
+                </div>
+                <div class="text-left hidden sm:block">
+                    <p class="text-xs font-black text-emerald-950 leading-tight">Tri Astuti</p>
+                    <p class="text-[9px] text-pink-600 font-bold">NIM. 1252070041</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Dialog / Toast Container for replacement of window.alert() -->
+    <div id="custom-alert" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border-4 border-yellow-300 shadow-2xl text-center space-y-4">
+            <div class="w-16 h-16 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center text-2xl mx-auto border-2 border-pink-200">
+                <i class="fa-solid fa-circle-exclamation animate-bounce"></i>
+            </div>
+            <h4 class="text-lg font-extrabold text-emerald-950" id="alert-title">Pemberitahuan</h4>
+            <p class="text-xs text-slate-600 leading-relaxed" id="alert-message">Silakan pilih opsi terlebih dahulu sebelum melanjutkan.</p>
+            <button onclick="closeCustomAlert()" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs shadow-md shadow-emerald-100 transition-all">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <section id="tab-dashboard" class="tab-content space-y-8">
+            <!-- Hero Profil & Mata Kuliah UIN SGD Bandung -->
+            <div class="relative bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-800 text-white rounded-3xl overflow-hidden shadow-xl border-4 border-yellow-300">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(252,211,77,0.2),transparent_50%)]"></div>
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-pink-400 rounded-full blur-3xl opacity-30"></div>
+                
+                <div class="relative p-6 sm:p-10 flex flex-col md:flex-row items-center md:justify-between gap-8 z-10">
+                    <div class="space-y-4 text-center md:text-left max-w-2xl">
+                        <span class="px-3.5 py-1.5 rounded-full bg-yellow-300 text-emerald-950 text-[10px] font-extrabold border-2 border-white uppercase tracking-wider shadow-sm">TUGAS AI FOR EDUCATION</span>
+                        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">UIN Sunan Gunung Djati Bandung</h2>
+                        <p class="text-emerald-100 text-sm sm:text-base font-medium">
+                            Media pembelajaran interaktif inovatif penunjang pemahaman visualisasi <strong class="text-yellow-300">Eksperimen Penemuan Inti Atom Rutherford</strong> dan kaitannya dengan teknologi modern.
+                        </p>
+                        
+                        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                            <button onclick="switchTab('materi')" class="px-5 py-3 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-2xl shadow-lg border-b-4 border-pink-700 transition-all text-xs flex items-center">
+                                Mulai Menjelajah <i class="fa-solid fa-book-open ml-2 text-xs"></i>
+                            </button>
+                            <button onclick="switchTab('simulasi')" class="px-5 py-3 bg-yellow-400 hover:bg-yellow-500 text-emerald-950 font-extrabold rounded-2xl border-b-4 border-yellow-600 transition-all text-xs flex items-center">
+                                Coba Simulasi Hamburan <i class="fa-solid fa-atom ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Profil Tri Astuti Card -->
+                    <div class="w-full max-w-sm bg-white text-slate-800 p-6 rounded-3xl border-4 border-pink-200 shadow-2xl space-y-4 relative">
+                        <div class="absolute -top-3 -right-3 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center border-2 border-white shadow">
+                            <i class="fa-solid fa-award text-emerald-950 text-xs"></i>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="relative">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-yellow-400 flex items-center justify-center text-white font-black text-2xl shadow-md">
+                                    TA
+                                </div>
+                                <span class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></span>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-emerald-950">Tri Astuti</h3>
+                                <p class="text-xs text-pink-600 font-bold">NIM. 1252070041</p>
+                                <p class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Pendidikan Fisika</p>
+                            </div>
+                        </div>
+                        <div class="border-t-2 border-dashed border-emerald-100 pt-3 text-xs space-y-2 text-slate-600">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Mata Kuliah:</span>
+                                <span class="font-bold text-emerald-900">AI for Education</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-medium">Sistem Kampus:</span>
+                                <span class="font-bold text-emerald-900">UIN SGD Bandung</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capaian & Tujuan Pembelajaran (MOTS / HOTS) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Capaian Pembelajaran (CP) -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-emerald-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl border-2 border-emerald-200">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-emerald-950">Capaian Pembelajaran (CP)</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">
+                            Peserta didik mampu memahami, menganalisis, dan menjelaskan penemuan inti atom melalui eksperimen ilmiah serta mengaitkannya dengan perkembangan teknologi modern.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t-2 border-dashed border-slate-100 flex items-center text-xs text-emerald-700 font-bold">
+                        <i class="fa-solid fa-bookmark mr-1.5 text-pink-500"></i> Capaian Pembelajaran Kurikulum
+                    </div>
+                </div>
+
+                <!-- Tujuan Pembelajaran (TP) -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-emerald-100 hover:border-yellow-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-100 text-yellow-700 flex items-center justify-center text-xl border-2 border-yellow-200">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-emerald-950">Tujuan Pembelajaran</h3>
+                        <div class="space-y-4 text-sm text-slate-600">
+                            <div class="bg-emerald-50/55 p-3 rounded-xl border border-emerald-100">
+                                <span class="text-[10px] font-black text-emerald-800 uppercase block tracking-wider mb-1"><i class="fa-solid fa-arrow-trend-up"></i> Tingkat MOTS</span>
+                                <p class="text-xs">Siswa dapat menjelaskan proses dan hasil eksperimen Rutherford dalam penemuan inti atom secara tepat.</p>
+                            </div>
+                            <div class="bg-pink-50/55 p-3 rounded-xl border border-pink-100">
+                                <span class="text-[10px] font-black text-pink-800 uppercase block tracking-wider mb-1"><i class="fa-solid fa-brain"></i> Tingkat HOTS</span>
+                                <p class="text-xs">Siswa dapat menganalisis hasil eksperimen Rutherford dan mengaitkannya dengan perubahan model atom serta penerapannya dalam teknologi modern.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t-2 border-dashed border-slate-100 flex items-center text-xs text-pink-600 font-bold">
+                        <i class="fa-solid fa-circle-check mr-1.5 text-emerald-500"></i> Terintegrasi Asesmen & Simulasi
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: MATERI & PETA KONSEP ================= -->
+        <section id="tab-materi" class="tab-content hidden space-y-8">
+            <!-- STIMULUS: Cerita Kontekstual Interaktif (Slide-by-Slide Medis) -->
+            <div class="bg-white rounded-3xl border-4 border-pink-200 shadow-xl overflow-hidden">
+                <div class="p-6 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="space-y-1">
+                        <span class="px-3.5 py-1 rounded-full bg-yellow-300 text-emerald-950 text-[10px] font-black uppercase tracking-wider border border-white">STIMULUS BELAJAR</span>
+                        <h3 class="text-xl sm:text-2xl font-black">Misteri Partikel Penembus & Pengobatan Rumah Sakit</h3>
+                    </div>
+                    <span class="text-xs font-bold bg-pink-500 text-white px-3 py-1.5 rounded-2xl border-b-4 border-pink-700"><i class="fa-regular fa-hospital mr-1"></i> Aplikasi Medis & Teknologi</span>
+                </div>
+
+                <!-- Interactive Slides Container -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    
+                    <!-- Slide 1: Pemeriksaan Medis & Mesin Radioterapi -->
+                    <div id="stimulus-slide-1" class="stimulus-slide space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 flex justify-center">
+                                <div class="relative w-44 h-44 bg-yellow-100 rounded-3xl border-4 border-emerald-500/30 flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="absolute -top-3 -left-3 bg-pink-500 text-white font-black text-xs px-2.5 py-1 rounded-xl shadow">Pemeriksaan</span>
+                                    <i class="fa-solid fa-hospital-user text-5xl text-emerald-600 mb-2"></i>
+                                    <span class="font-extrabold text-xs text-emerald-950">Mesin Radioterapi</span>
+                                    <span class="text-[9px] text-slate-500">"Menembus Sel Kanker"</span>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 space-y-4">
+                                <h4 class="text-lg font-extrabold text-emerald-950 flex items-center">
+                                    <span class="bg-pink-100 text-pink-600 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black mr-2">1</span>
+                                    Kunjungan Rumah Sakit
+                                </h4>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                    Suatu hari, seorang siswa sedang menjalani pemeriksaan kesehatan di rumah sakit. Dokter menjelaskan bahwa alat medis canggih yang digunakan, seperti <strong>radioterapi</strong>, bekerja dengan memanfaatkan partikel radiasi kecil yang dapat menembus tubuh manusia untuk menghancurkan sel-sel kanker yang merugikan tubuh.
+                                </p>
+                                <div class="p-3.5 bg-yellow-50 border border-yellow-300 rounded-2xl text-xs text-emerald-950 italic font-medium">
+                                    Pernahkah kalian berpikir, mengapa berkas partikel tersebut sanggup menembus benda-benda padat secara langsung?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Rasa Ingin Tahu -->
+                    <div id="stimulus-slide-2" class="stimulus-slide hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 flex justify-center">
+                                <div class="relative w-44 h-44 bg-pink-100 rounded-3xl border-4 border-pink-500/30 flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="absolute -top-3 -left-3 bg-emerald-600 text-white font-black text-xs px-2.5 py-1 rounded-xl shadow">Rasa Ingin Tahu</span>
+                                    <i class="fa-solid fa-circle-question text-5xl text-pink-500 animate-pulse mb-2"></i>
+                                    <span class="font-extrabold text-xs text-pink-950">Misteri Benda Padat</span>
+                                    <span class="text-[9px] text-slate-500">"Bagaimana Bisa Menembus?"</span>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 space-y-4">
+                                <h4 class="text-lg font-extrabold text-emerald-950 flex items-center">
+                                    <span class="bg-pink-100 text-pink-600 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black mr-2">2</span>
+                                    Mengapa Benda Padat Bisa Ditembus?
+                                </h4>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                    Siswa tersebut menjadi sangat penasaran, <strong>bagaimana mungkin partikel yang sangat kecil bisa dengan mudah menembus benda padat</strong> seperti jaringan tubuh manusia atau lempeng-lempeng logam yang tampak sangat rapat tanpa ada celah kasat mata? Apakah materi penyusun benda tersebut benar-benar sepadat yang kita lihat?
+                                </p>
+                                <div class="p-3.5 bg-pink-50 border border-pink-200 rounded-2xl text-xs text-pink-950 font-semibold">
+                                    Mari kita selidiki struktur terkecil penyusun seluruh benda di dunia: Atom!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Pembelajaran Eksperimen Rutherford -->
+                    <div id="stimulus-slide-3" class="stimulus-slide hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 flex justify-center">
+                                <div class="relative w-44 h-44 bg-emerald-100 rounded-3xl border-4 border-emerald-500/30 flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="absolute -top-3 -left-3 bg-yellow-400 text-emerald-950 font-black text-xs px-2.5 py-1 rounded-xl shadow">Sekolah</span>
+                                    <i class="fa-solid fa-chalkboard-user text-5xl text-emerald-600 mb-2"></i>
+                                    <span class="font-extrabold text-xs text-emerald-950">Eksperimen & Simulasi</span>
+                                    <span class="text-[9px] text-slate-500">"Partikel Alfa & Atom"</span>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 space-y-4">
+                                <h4 class="text-lg font-extrabold text-emerald-950 flex items-center">
+                                    <span class="bg-pink-100 text-pink-600 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black mr-2">3</span>
+                                    Belajar Eksperimen Rutherford di Kelas
+                                </h4>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                    Di sekolah, siswa kemudian belajar tentang eksperimen yang dilakukan oleh <strong>Rutherford</strong>. Melalui simulasi praktikum digital, siswa mengamati bagaimana partikel alfa berenergi tinggi dapat menembus atom lempeng emas sasaran: sebagian besar diteruskan secara lurus, beberapa dibelokkan, dan sebagian kecil terpental/dipantulkan kembali secara ekstrem.
+                                </p>
+                                <div class="p-3.5 bg-yellow-50 border border-yellow-300 rounded-2xl text-xs text-emerald-950 italic font-semibold">
+                                    Dari situ, siswa mulai memahami rahasia besar: atom ternyata sebagian besar adalah ruang kosong dengan sebuah inti kecil di tengahnya!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Realisasi Teori Ke Dunia Nyata -->
+                    <div id="stimulus-slide-4" class="stimulus-slide hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-4 flex justify-center">
+                                <div class="relative w-44 h-44 bg-yellow-100 rounded-3xl border-4 border-yellow-300 flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="absolute -top-3 -left-3 bg-pink-500 text-white font-black text-xs px-2.5 py-1 rounded-xl shadow">Penerapan</span>
+                                    <i class="fa-solid fa-briefcase-medical text-5xl text-pink-500 animate-bounce mb-2"></i>
+                                    <span class="font-extrabold text-xs text-emerald-950">Teknologi Modern</span>
+                                    <span class="text-[9px] text-slate-500">"Kesehatan & Fisika Nuklir"</span>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 space-y-4">
+                                <h4 class="text-lg font-extrabold text-emerald-950 flex items-center">
+                                    <span class="bg-pink-100 text-pink-600 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black mr-2">4</span>
+                                    Aplikasi Nyata Teori Fisika Modern
+                                </h4>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                                    Pengalaman tersebut membuat siswa menyadari bahwa konsep yang dipelajari di kelas tidak hanya sekadar hafalan teori kering, tetapi juga digunakan secara nyata dalam kehidupan sehari-hari, terutama dalam pengembangan instrumentasi <strong>bidang kesehatan (seperti radioterapi kanker) dan teknologi nuklir modern</strong>.
+                                </p>
+                                <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-950 space-y-1">
+                                    <span class="font-bold block text-emerald-900"><i class="fa-regular fa-lightbulb"></i> Penyadaran Penting:</span>
+                                    <span>Karena sebagian besar struktur atom adalah ruang hampa, partikel subatomik dengan energi mumpuni dapat menembus material padat dengan aman, kecuali jika menabrak secara pas di titik inti atom yang padat.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Navigation Controls -->
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <button id="btn-stimulus-prev" onclick="navigateStimulus('prev')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-all opacity-50" disabled>
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                        </button>
+                        
+                        <!-- Page indicator dots -->
+                        <div class="flex space-x-2">
+                            <span class="stimulus-dot w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                            <span class="stimulus-dot w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                            <span class="stimulus-dot w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                            <span class="stimulus-dot w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                        </div>
+
+                        <button id="btn-stimulus-next" onclick="navigateStimulus('next')" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-xl text-xs transition-all shadow-md">
+                            Lanjut Cerita <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PETA KONSEP INTERAKTIF BERDASARKAN GAMBAR TUGAS -->
+            <div class="bg-white rounded-3xl border-2 border-emerald-100 shadow-sm p-6 sm:p-8">
+                <div class="mb-6 text-center md:text-left">
+                    <span class="px-3.5 py-1.5 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold uppercase tracking-wider">Peta Konsep Struktur Atom</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-emerald-950 mt-2">Diagram Pengetahuan Materi Atom</h3>
+                    <p class="text-slate-500 text-xs mt-1">Gunakan peta interaktif di bawah ini untuk melihat cabang materi terstruktur sesuai kurikulum.</p>
+                </div>
+
+                <!-- Concept Map Hierarchy Interactive Grid -->
+                <div class="bg-emerald-50/20 border-2 border-emerald-100/50 rounded-3xl p-6 mb-8">
+                    <div class="text-center mb-6">
+                        <span class="bg-emerald-800 text-white font-extrabold px-6 py-2.5 rounded-2xl shadow border-2 border-yellow-300 text-sm">
+                            <i class="fa-solid fa-layer-group"></i> ATOMS
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Branch 1: Introduction -->
+                        <div onclick="showConceptDetails('intro')" id="node-intro" class="concept-node p-4 rounded-2xl border-2 border-pink-500 bg-pink-50/50 yellow-glow scale-105 cursor-pointer transition-all duration-300 text-center flex flex-col items-center justify-between space-y-3">
+                            <div class="w-10 h-10 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-lg border border-pink-200">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-emerald-950 text-xs">1. Introduction</h4>
+                                <p class="text-[9px] text-slate-500 mt-1">Atomic Hypothesis & Early Atomic Models</p>
+                            </div>
+                            <span class="text-[9px] text-pink-700 font-bold bg-pink-100 px-2 py-0.5 rounded-full">3 Sub-topik</span>
+                        </div>
+
+                        <!-- Branch 2: Alpha-Particle Scattering -->
+                        <div onclick="showConceptDetails('alpha')" id="node-alpha" class="concept-node p-4 rounded-2xl border border-emerald-200 bg-white opacity-80 cursor-pointer transition-all duration-300 hover:scale-105 text-center flex flex-col items-center justify-between space-y-3">
+                            <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-lg border border-emerald-200">
+                                <i class="fa-solid fa-circle-nodes"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-xs">2. Alpha-Particle Scattering</h4>
+                                <p class="text-[9px] text-slate-500 mt-1">Geiger-Marsden Experiment & Rutherford Model</p>
+                            </div>
+                            <span class="text-[9px] text-emerald-700 font-bold bg-emerald-100 px-2 py-0.5 rounded-full">3 Sub-topik</span>
+                        </div>
+
+                        <!-- Branch 3: Atomic Spectra -->
+                        <div onclick="showConceptDetails('spectra')" id="node-spectra" class="concept-node p-4 rounded-2xl border border-emerald-200 bg-white opacity-80 cursor-pointer transition-all duration-300 hover:scale-105 text-center flex flex-col items-center justify-between space-y-3">
+                            <div class="w-10 h-10 bg-yellow-100 text-yellow-700 rounded-xl flex items-center justify-center text-lg border border-yellow-200">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 text-xs">3. Atomic Spectra</h4>
+                                <p class="text-[9px] text-slate-500 mt-1">Emission Line & Absorption Spectrum</p>
+                            </div>
+                            <span class="text-[9px] text-yellow-700 font-bold bg-yellow-100 px-2 py-0.5 rounded-full">2 Sub-topik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Navigasi Node Peta Konsep (Tombol Klasik) -->
+                    <div class="space-y-3 lg:col-span-1">
+                        <div class="text-[10px] font-bold text-emerald-800 uppercase tracking-widest px-2">Daftar Bab Peta Konsep:</div>
+                        
+                        <button onclick="showConceptDetails('intro')" class="concept-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/50 transition-all duration-150" id="btn-intro">
+                            <h4 class="font-extrabold text-emerald-950 text-sm">1. Introduction</h4>
+                            <p class="text-[11px] text-emerald-800 mt-1">Hipotesis Atom, penemuan elektron, & radiasi gelombang.</p>
+                        </button>
+
+                        <button onclick="showConceptDetails('alpha')" class="concept-btn w-full text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-pink-300 hover:bg-pink-50/20 transition-all duration-150" id="btn-alpha">
+                            <h4 class="font-extrabold text-slate-800 text-sm">2. Alpha-Particle Scattering & Model</h4>
+                            <p class="text-[11px] text-slate-500 mt-1">Eksperimen Geiger-Marsden, Model Inti Atom, & Kelemahannya.</p>
+                        </button>
+
+                        <button onclick="showConceptDetails('spectra')" class="concept-btn w-full text-left p-4 rounded-2xl border-2 border-slate-100 hover:border-pink-300 hover:bg-pink-50/20 transition-all duration-150" id="btn-spectra">
+                            <h4 class="font-extrabold text-slate-800 text-sm">3. Atomic Spectra</h4>
+                            <p class="text-[11px] text-slate-500 mt-1">Spektrum Emisi garis & Spektrum Absorpsi gas.</p>
+                        </button>
+                    </div>
+
+                    <!-- Visual Panel Detail Node (Exact Text from Task PDF) -->
+                    <div class="lg:col-span-2 bg-emerald-50/40 border-2 border-emerald-100 rounded-3xl p-6 min-h-[350px] flex flex-col justify-between" id="concept-details-container">
+                        
+                        <!-- 1. INTRODUCTION DETAIL -->
+                        <div class="space-y-5" id="detail-intro">
+                            <div class="flex items-center space-x-2 text-pink-600 font-extrabold text-xs uppercase tracking-wider">
+                                <i class="fa-solid fa-circle-info"></i> <span>Materi Cabang: Introduction</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-emerald-950">Sejarah Awal & Pembentukan Hipotesis Atom</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                <div class="bg-white p-4 rounded-2xl border border-emerald-100 space-y-2">
+                                    <strong class="text-emerald-900 flex items-center gap-1.5"><i class="fa-solid fa-atom"></i> Atomic Hypothesis</strong>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                                        <li>Bukti-bukti penelitian ilmiah mulai terkumpul intensif pada abad ke-19.</li>
+                                        <li><strong>J.J. Thomson</strong> menemukan muatan elektron negatif pada tahun 1897.</li>
+                                        <li>Dipahami bahwa atom bersifat netral secara kelistrikan namun mengandung muatan positif di dalamnya.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-emerald-100 space-y-2">
+                                    <strong class="text-emerald-900 flex items-center gap-1.5"><i class="fa-solid fa-cookie"></i> Early Atomic Models</strong>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                                        <li><strong>Plum Pudding Model:</strong> Diajukan oleh J.J. Thomson (1898), elektron negatif tertanam menyebar merata di dalam bola muatan positif homogen.</li>
+                                        <li><strong>Electromagnetic Radiation:</strong> Spektrum kontinu pada zat padat & cair; Spektrum diskret pada gas berkerapatan rendah (misal: neon, merkuri).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. ALPHA PARTICLE SCATTERING DETAIL -->
+                        <div class="space-y-5 hidden" id="detail-alpha">
+                            <div class="flex items-center space-x-2 text-pink-600 font-extrabold text-xs uppercase tracking-wider">
+                                <i class="fa-solid fa-circle-nodes"></i> <span>Materi Cabang: Alpha-Particle Scattering</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-emerald-950">Eksperimen Hamburan Rutherford & Lahirnya Model Inti</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-1.5">
+                                    <strong class="text-emerald-900 block"><i class="fa-solid fa-arrow-pointer"></i> Geiger-Marsden</strong>
+                                    <p class="text-[11px] text-slate-600">Mengarahkan pancaran partikel alfa berenergi ke lempeng emas tipis.</p>
+                                    <p class="text-[11px] text-slate-600">Sebagian besar menembus lurus, beberapa dibelokkan, membuktikan muatan positif terpusat.</p>
+                                    <p class="text-[11px] text-slate-600">Disimpulkan atom memiliki inti kecil yang sangat padat (nucleus).</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-1.5">
+                                    <strong class="text-emerald-900 block"><i class="fa-solid fa-circle-dot"></i> Rutherford's Model</strong>
+                                    <p class="text-[11px] text-slate-600">Elektron bergerak mengelilingi inti yang padat, mirip planet mengitari matahari.</p>
+                                    <p class="text-[11px] text-slate-600">Inti atom mengandung hampir seluruh massa atom dan bermuatan positif.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-emerald-100 space-y-1.5">
+                                    <strong class="text-pink-700 block"><i class="fa-solid fa-triangle-exclamation"></i> Difficulties</strong>
+                                    <p class="text-[11px] text-slate-600">Tidak dapat menjelaskan spektrum garis diskret yang dipancarkan oleh atom.</p>
+                                    <p class="text-[11px] text-slate-600">Teori klasik memprediksi elektron harus memancarkan energi secara konstan lalu spiral jatuh ke inti (membuat atom tidak stabil).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ATOMIC SPECTRA DETAIL -->
+                        <div class="space-y-5 hidden" id="detail-spectra">
+                            <div class="flex items-center space-x-2 text-pink-600 font-extrabold text-xs uppercase tracking-wider">
+                                <i class="fa-solid fa-wave-square"></i> <span>Materi Cabang: Atomic Spectra</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-emerald-950">Spektroskopi Atom & Garis Warna Cahaya</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                <div class="bg-white p-4 rounded-2xl border border-emerald-100 space-y-2">
+                                    <strong class="text-emerald-900 flex items-center gap-1.5"><i class="fa-solid fa-lightbulb"></i> Emission Line Spectrum</strong>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                                        <li>Atom memancarkan panjang gelombang cahaya spesifik, menciptakan spektrum garis warna yang diskret.</li>
+                                        <li>Spektrum garis ini bertindak sebagai "sidik jari" (fingerprint) unik untuk mengidentifikasi unsur-unsur kimia.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-emerald-100 space-y-2">
+                                    <strong class="text-emerald-900 flex items-center gap-1.5"><i class="fa-solid fa-circle-half-stroke"></i> Absorption Spectrum</strong>
+                                    <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                                        <li>Ketika cahaya putih dilewatkan melalui gas bersuhu rendah, garis-garis gelap akan muncul pada spektrum.</li>
+                                        <li>Garis-garis gelap tersebut bersesuaian dengan panjang gelombang spesifik yang diserap oleh gas tersebut.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer navigasi -->
+                        <div class="pt-4 mt-4 border-t border-emerald-100 flex justify-between items-center text-[10px] text-slate-400 font-bold">
+                            <span>Sila klik sub-topik di atas untuk mempelajari hubungan konseptual fisis</span>
+                            <span class="font-extrabold text-pink-500 uppercase tracking-wider flex items-center">
+                                PEMAHAMAN INTI ATOM <i class="fa-solid fa-chevron-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: SIMULASI INTERAKTIF ================= -->
+        <section id="tab-simulasi" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Control Panel (Kiri) -->
+                <div class="lg:col-span-4 bg-white rounded-3xl border-2 border-emerald-100 shadow-sm p-6 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold uppercase tracking-wider">Laboratorium Virtual</span>
+                            <span class="text-emerald-600 text-xs font-bold flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse mr-1"></span> ONLINE</span>
+                        </div>
+                        <h3 class="text-lg font-black text-emerald-950">Parameter Eksperimen</h3>
+                        <p class="text-slate-500 text-xs mt-1">Ubah variabel fisis di bawah ini untuk mengamati karakteristik simpangan berkas partikel alfa.</p>
+                    </div>
+
+                    <!-- Model Selector -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-emerald-950 uppercase tracking-wider block">1. Model Atom Target</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setAtomModel('thomson')" id="btn-model-thomson" class="py-3 px-3 rounded-2xl border-2 text-xs font-extrabold transition-all duration-150 border-slate-200 text-slate-600 hover:bg-slate-50">
+                                Model J.J. Thomson
+                            </button>
+                            <button onclick="setAtomModel('rutherford')" id="btn-model-rutherford" class="py-3 px-3 rounded-2xl border-2 text-xs font-extrabold transition-all duration-150 border-emerald-500 bg-emerald-50/50 text-emerald-900">
+                                Model Rutherford
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Control Sliders -->
+                    <div class="space-y-4">
+                        <!-- Kecepatan Partikel Alfa -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold text-slate-700">
+                                <span>Energi Sinar Alfa</span>
+                                <span id="energy-val" class="text-pink-600">5.0 MeV</span>
+                            </div>
+                            <input type="range" id="energy-slider" min="2" max="10" step="0.5" value="5" oninput="updateSimulationParameters()" class="w-full h-2 bg-emerald-100 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <p class="text-[10px] text-slate-400">Semakin tinggi energi kinetik, simpangan partikel akan semakin melurus.</p>
+                        </div>
+
+                        <!-- Ukuran Muatan Positif Inti -->
+                        <div id="charge-control-group" class="space-y-2">
+                            <div class="flex justify-between text-xs font-bold text-slate-700">
+                                <span>Nomor Atom Target (Z)</span>
+                                <span id="charge-val" class="text-pink-600">Emas (Z=79)</span>
+                            </div>
+                            <input type="range" id="charge-slider" min="20" max="92" value="79" oninput="updateSimulationParameters()" class="w-full h-2 bg-emerald-100 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <p class="text-[10px] text-slate-400">Semakin besar muatan positif inti atom, gaya tolak elektrostatik semakin kuat.</p>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Controls -->
+                    <div class="pt-4 border-t border-slate-100 space-y-2">
+                        <div class="flex gap-2">
+                            <button onclick="startSimulation()" id="btn-sim-play" class="flex-1 py-3 px-4 bg-pink-500 hover:bg-pink-600 text-white font-black rounded-2xl text-xs transition-all duration-150 flex items-center justify-center gap-2 shadow-lg shadow-pink-100">
+                                <i class="fa-solid fa-play"></i> Mulai Tembakan
+                            </button>
+                            <button onclick="clearSimulation()" class="py-3 px-4 bg-yellow-100 hover:bg-yellow-200 text-emerald-950 font-extrabold rounded-2xl text-xs transition-all duration-150 flex items-center justify-center">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-slate-400 text-center"><i class="fa-solid fa-crosshairs text-pink-500"></i> Klik di dalam area hitam kanvas untuk meluncurkan partikel tunggal!</p>
+                    </div>
+                </div>
+
+                <!-- Simulation View (Kanan) -->
+                <div class="lg:col-span-8 bg-slate-950 rounded-3xl border-4 border-yellow-300 shadow-2xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[480px]">
+                    <!-- Canvas Header -->
+                    <div class="flex justify-between items-center z-10">
+                        <div class="space-y-0.5">
+                            <h4 class="text-sm font-extrabold text-white" id="sim-title">Hamburan Partikel Rutherford (Inti Atom)</h4>
+                            <p class="text-[11px] text-slate-400">Visualisasi fisis lintasan Coulomb akibat tumbukan bermuatan positif.</p>
+                        </div>
+                        <div class="flex items-center space-x-2 text-[10px] font-bold">
+                            <span class="flex items-center text-slate-300"><span class="w-2.5 h-2.5 bg-yellow-400 rounded-full mr-1.5 ring-2 ring-white"></span> Alfa (\(+\))</span>
+                            <span class="flex items-center text-slate-300"><span class="w-3 h-3 bg-pink-500 rounded-full mr-1.5 ring-2 ring-white"></span> Inti (\(+\))</span>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Area -->
+                    <div class="flex-grow flex items-center justify-center my-4 relative">
+                        <canvas id="simCanvas" class="bg-slate-900 rounded-2xl border-2 border-emerald-900/60 w-full max-w-2xl aspect-video cursor-crosshair"></canvas>
+                    </div>
+
+                    <!-- Realtime Statistics / Penjelasan Hasil -->
+                    <div class="bg-emerald-950/90 border-2 border-emerald-800 rounded-2xl p-4 flex flex-wrap gap-4 justify-between items-center text-xs z-10">
+                        <div class="flex gap-4">
+                            <div>
+                                <span class="text-emerald-300 block text-[9px] uppercase font-bold tracking-wider">Partikel Lepas</span>
+                                <span id="stat-total" class="font-black text-yellow-300 text-sm">0</span>
+                            </div>
+                            <div>
+                                <span class="text-emerald-300 block text-[9px] uppercase font-bold tracking-wider">Lurus</span>
+                                <span id="stat-passed" class="font-black text-emerald-400 text-sm">0</span>
+                            </div>
+                            <div>
+                                <span class="text-emerald-300 block text-[9px] uppercase font-bold tracking-wider">Membelok</span>
+                                <span id="stat-deflected" class="font-black text-yellow-300 text-sm">0</span>
+                            </div>
+                            <div>
+                                <span class="text-emerald-300 block text-[9px] uppercase font-bold tracking-wider">Terpental</span>
+                                <span id="stat-bounced" class="font-black text-pink-400 text-sm">0</span>
+                            </div>
+                        </div>
+                        <div id="sim-analysis-feedback" class="text-[11px] text-emerald-200 max-w-xs italic text-right font-medium">
+                            Ketuk tombol "Mulai Tembakan" atau klik kanvas langsung untuk melepas berkas alfa.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: ASESMEN MANDIRI ================= -->
+        <section id="tab-assessment" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Sisi Kuis (Kiri) -->
+                <div class="lg:col-span-2 bg-white rounded-3xl border-2 border-emerald-100 shadow-sm p-6 sm:p-8 space-y-6">
+                    <div class="flex justify-between items-center pb-4 border-b border-dashed border-slate-100">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold uppercase tracking-wider">Asesmen Mandiri</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-emerald-950 mt-1">Uji Pemahaman Penemuan Inti</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">No. Soal</span>
+                            <span class="text-base font-black text-emerald-600" id="quiz-progress">1 dari 5</span>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Pertanyaan -->
+                    <div id="quiz-area" class="space-y-6">
+                        <div class="space-y-2">
+                            <h4 class="text-sm sm:text-base font-extrabold text-slate-800" id="quiz-question">Memuat daftar pertanyaan...</h4>
+                            <p class="text-[10px] text-slate-400 font-semibold uppercase">Pilihlah opsi jawaban yang paling valid fisis:</p>
+                        </div>
+
+                        <!-- Pilihan Ganda -->
+                        <div class="space-y-2.5" id="quiz-options">
+                            <!-- Button options go here -->
+                        </div>
+
+                        <!-- Feedback / Pembahasan -->
+                        <div id="quiz-feedback" class="hidden p-4 rounded-2xl border-2 text-xs leading-relaxed space-y-1">
+                            <strong id="quiz-feedback-title" class="block font-black text-sm">Hasil Kuis</strong>
+                            <p id="quiz-feedback-text">Ulasan kunci jawaban...</p>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="pt-4 flex justify-between items-center border-t border-dashed border-slate-100">
+                            <button id="btn-quiz-prev" onclick="navigateQuiz('prev')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-all">
+                                <i class="fa-solid fa-chevron-left mr-1"></i> Kembali
+                            </button>
+                            <button id="btn-quiz-submit" onclick="submitAnswer()" class="px-5 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-extrabold rounded-xl text-xs transition-all shadow-md shadow-pink-100">
+                                Kunci Jawaban
+                            </button>
+                            <button id="btn-quiz-next" onclick="navigateQuiz('next')" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition-all">
+                                Lanjut <i class="fa-solid fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result (Hidden initially) -->
+                    <div id="quiz-result" class="hidden text-center py-8 space-y-6">
+                        <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-3xl flex items-center justify-center text-3xl mx-auto shadow-inner border-2 border-yellow-300 animate-bounce">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="text-xl sm:text-2xl font-black text-emerald-950">Evaluasi Pembelajaran Selesai!</h4>
+                            <p class="text-xs text-slate-500 font-medium">Nilai akumulasi Anda dari ujian topik penemuan inti atom:</p>
+                        </div>
+                        <div class="text-5xl font-black text-pink-500" id="quiz-score-display">
+                            100 / 100
+                        </div>
+                        <div class="max-w-md mx-auto text-xs text-slate-600 leading-relaxed bg-yellow-50/50 p-4 rounded-2xl border-2 border-yellow-200" id="quiz-eval-msg">
+                            Luar biasa! Pemahaman Anda terkait kronologis eksperimen Rutherford, perhitungan tolak Coulomb, dan model atom baru sudah matang.
+                        </div>
+                        <div class="flex justify-center gap-3">
+                            <button onclick="resetQuiz()" class="px-5 py-3 bg-pink-500 hover:bg-pink-600 text-white font-extrabold rounded-xl text-xs transition-all shadow-md">
+                                Ulangi Kuis
+                            </button>
+                            <button onclick="switchTab('tanya-ai')" class="px-5 py-3 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold rounded-xl text-xs transition-all">
+                                Tanya Tutor AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sisi Tips Asesmen (Kanan) -->
+                <div class="lg:col-span-1 bg-emerald-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-b-8 border-pink-500">
+                    <div class="space-y-6">
+                        <div class="space-y-1.5">
+                            <span class="text-[10px] font-bold text-yellow-300 uppercase tracking-widest block">RAPOR BELAJAR</span>
+                            <h4 class="text-base sm:text-lg font-black text-white">Perkembangan Hasil</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-emerald-900/60 border border-emerald-800 p-4 rounded-2xl flex justify-between items-center">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center text-sm"><i class="fa-solid fa-book"></i></div>
+                                    <span class="text-xs text-emerald-100">Keterbacaan Cerita</span>
+                                </div>
+                                <span class="font-extrabold text-xs text-pink-300 bg-pink-900/40 p-1 px-2.5 rounded-full border border-pink-700">100% Selesai</span>
+                            </div>
+                            <div class="bg-emerald-900/60 border border-emerald-800 p-4 rounded-2xl flex justify-between items-center">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-yellow-500/20 text-yellow-300 flex items-center justify-center text-sm"><i class="fa-solid fa-circle-nodes"></i></div>
+                                    <span class="text-xs text-emerald-100">Simulasi Praktikum</span>
+                                </div>
+                                <span class="font-extrabold text-xs text-yellow-300 bg-yellow-900/40 p-1 px-2.5 rounded-full border border-yellow-700">Terbuka</span>
+                            </div>
+                            <div class="bg-emerald-900/60 border border-emerald-800 p-4 rounded-2xl flex justify-between items-center">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-sm"><i class="fa-solid fa-trophy"></i></div>
+                                    <span class="text-xs text-emerald-100">Skor Terakhir</span>
+                                </div>
+                                <span class="font-black text-sm text-emerald-300" id="sidebar-score">—</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-emerald-900 text-[10px] text-emerald-200 space-y-1 font-medium">
+                        <p class="font-extrabold text-yellow-300"><i class="fa-solid fa-circle-question"></i> Memiliki pertanyaan teoretis?</p>
+                        <p>Silakan gunakan menu "Tanya AI" di navigasi atas untuk berdiskusi rumus matematika bersama kecerdasan buatan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: TANYA AI ASISTEN ================= -->
+        <section id="tab-tanya-ai" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-3xl border-2 border-emerald-100 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-3 min-h-[500px]">
+                <!-- Panel Informasi & Topik Rekomendasi (Kiri) -->
+                <div class="p-6 bg-slate-50 border-r border-emerald-100 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="space-y-1.5">
+                            <span class="px-2.5 py-1 rounded-full bg-pink-100 text-pink-700 text-[10px] font-extrabold uppercase tracking-wider">AI TUTOR SYSTEM</span>
+                            <h3 class="text-lg font-black text-emerald-950">Asisten Pintar Tri Astuti</h3>
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed font-medium">
+                            Dapatkan ulasan fisis komparasi formula matematika model atom J.J. Thomson vs Ernest Rutherford secara komprehensif.
+                        </p>
+                        
+                        <!-- Topik Rekomendasi -->
+                        <div class="space-y-2">
+                            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Rekomendasi Diskusi:</div>
+                            <button onclick="askAIReco('Bagaimana kaitan penemuan inti atom Rutherford dengan prinsip kerja radioterapi kesehatan modern?')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-pink-300 hover:text-pink-600 text-xs text-slate-700 font-bold transition-all">
+                                "Bagaimana kaitan inti atom dengan radioterapi kanker?"
+                            </button>
+                            <button onclick="askAIReco('Mengapa Rutherford memilih lempeng emas sebagai sasaran hamburan partikel alfa? Kenapa tidak menggunakan logam aluminium atau timbal?')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-pink-300 hover:text-pink-600 text-xs text-slate-700 font-bold transition-all">
+                                "Mengapa memilih lempeng emas?"
+                            </button>
+                            <button onclick="askAIReco('Mengapa model atom Rutherford dikatakan tidak stabil menurut teori elektrodinamika klasik Maxwell?')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-pink-300 hover:text-pink-600 text-xs text-slate-700 font-bold transition-all">
+                                "Mengapa model atom Rutherford dianggap tidak stabil?"
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200 text-[9px] text-slate-400 flex items-center space-x-2 font-bold uppercase">
+                        <i class="fa-solid fa-bolt text-yellow-500 text-sm animate-pulse"></i>
+                        <span>Ditenagai AI Model Gemini 3.1 Flash</span>
+                    </div>
+                </div>
+
+                <!-- Interface Chat AI (Kanan) -->
+                <div class="lg:col-span-2 flex flex-col h-[500px]">
+                    <!-- Chat Container -->
+                    <div class="flex-grow overflow-y-auto p-6 space-y-4" id="chat-container">
+                        <!-- Sambutan AI -->
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-xl bg-pink-500 text-white flex items-center justify-center text-sm shadow border border-pink-400 shrink-0">
+                                <i class="fa-solid fa-robot animate-pulse"></i>
+                            </div>
+                            <div class="bg-emerald-50/50 text-slate-800 p-4 rounded-2xl rounded-tl-none border border-emerald-100 max-w-[85%] space-y-2">
+                                <p class="text-[10px] font-black text-emerald-800 uppercase tracking-wider">AI Tutor - Struktur Inti Atom</p>
+                                <p class="text-xs leading-relaxed font-medium">
+                                    Halo! Saya adalah Tutor AI asisten khusus untuk materi <strong>Penemuan Inti Atom Rutherford</strong> yang dikembangkan oleh <strong>Tri Astuti (NIM. 1252070041)</strong> dari <strong>UIN Sunan Gunung Djati Bandung</strong>. 
+                                </p>
+                                <p class="text-xs leading-relaxed font-medium">
+                                    Ada bagian perumusan teori fisika, analisis kesulitan model atom klasik, spektrum atom, atau teknologi medis radioterapi yang ingin kita bahas bersama secara mendalam? Silakan tanyakan!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Form -->
+                    <div class="p-4 border-t border-emerald-100 bg-slate-50 flex items-center gap-2">
+                        <input type="text" id="ai-input" placeholder="Tanyakan rumusan fisika, analisis kesulitan Rutherford dsb..." class="flex-grow p-3.5 rounded-xl border-2 border-emerald-100 focus:border-pink-300 focus:outline-none text-xs shadow-inner">
+                        <button onclick="askAI()" class="p-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow-md transition-all flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane text-xs px-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200 py-8 border-t-4 border-yellow-300 text-center text-xs mt-auto">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="font-extrabold text-white text-sm">© 2026 LMS Penemuan Inti Atom - Tri Astuti (1252070041)</p>
+            <p class="font-medium text-[11px] text-yellow-300">Program Studi Pendidikan Fisika • Fakultas Tarbiyah dan Keguruan</p>
+            <p class="font-medium text-emerald-300">Universitas Islam Negeri Sunan Gunung Djati Bandung</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // ================= STIMULUS SLIDESHOW LOGIC =================
+        let currentStimulusSlide = 1;
+        const totalStimulusSlides = 4;
+
+        function navigateStimulus(direction) {
+            // Hide current slide
+            document.getElementById(`stimulus-slide-${currentStimulusSlide}`).classList.add('hidden');
+
+            if (direction === 'next' && currentStimulusSlide < totalStimulusSlides) {
+                currentStimulusSlide++;
+            } else if (direction === 'prev' && currentStimulusSlide > 1) {
+                currentStimulusSlide--;
+            }
+
+            // Show target slide
+            document.getElementById(`stimulus-slide-${currentStimulusSlide}`).classList.remove('hidden');
+
+            // Update dot indicators
+            const dots = document.querySelectorAll('.stimulus-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentStimulusSlide - 1) {
+                    dot.classList.remove('bg-slate-200');
+                    dot.classList.add('bg-pink-500');
+                } else {
+                    dot.classList.remove('bg-pink-500');
+                    dot.classList.add('bg-slate-200');
+                }
+            });
+
+            // Update button states
+            document.getElementById('btn-stimulus-prev').disabled = currentStimulusSlide === 1;
+            if (currentStimulusSlide === 1) {
+                document.getElementById('btn-stimulus-prev').classList.add('opacity-50');
+            } else {
+                document.getElementById('btn-stimulus-prev').classList.remove('opacity-50');
+            }
+
+            if (currentStimulusSlide === totalStimulusSlides) {
+                document.getElementById('btn-stimulus-next').innerHTML = `Eksplorasi Peta Konsep <i class="fa-solid fa-compass ml-1"></i>`;
+                document.getElementById('btn-stimulus-next').onclick = function() {
+                    // Smooth scroll down to Concept Map
+                    document.getElementById('node-intro').scrollIntoView({ behavior: 'smooth' });
+                };
+            } else {
+                document.getElementById('btn-stimulus-next').innerHTML = `Lanjut Cerita <i class="fa-solid fa-arrow-right ml-1"></i>`;
+                document.getElementById('btn-stimulus-next').onclick = function() {
+                    navigateStimulus('next');
+                };
+            }
+        }
+
+        // ================= UTILITIES & CUSTOM ALERT =================
+        function showCustomAlert(msg, title = "Pemberitahuan") {
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = msg;
+            document.getElementById('custom-alert').classList.remove('hidden');
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('custom-alert').classList.add('hidden');
+        }
+
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active styles from nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-700', 'bg-emerald-50', 'border-emerald-200/50');
+                btn.classList.add('text-slate-600');
+            });
+
+            // Show target content
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            // Style active nav button
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600');
+                activeBtn.classList.add('text-emerald-700', 'bg-emerald-50', 'border', 'border-emerald-200/50');
+            }
+
+            // Trigger canvas redraw if simulation tab is activated
+            if(tabId === 'simulasi') {
+                setTimeout(initSimulation, 50);
+            }
+        }
+
+        // ================= CONCEPT MAP INTERACTIVE =================
+        function showConceptDetails(conceptId) {
+            // Unhighlight all list buttons
+            document.querySelectorAll('.concept-btn').forEach(btn => {
+                btn.classList.remove('border-emerald-500', 'bg-emerald-50/50');
+                btn.classList.add('border-slate-100');
+            });
+
+            // Unhighlight and dim all diagram nodes
+            document.querySelectorAll('.concept-node').forEach(node => {
+                node.classList.remove('border-pink-500', 'bg-pink-50/50', 'yellow-glow', 'scale-105');
+                node.classList.add('border-emerald-200', 'bg-white', 'opacity-80');
+                // Ensure text colors of titles reset correctly
+                const title = node.querySelector('h4');
+                if(title) {
+                    title.classList.remove('text-emerald-950');
+                    title.classList.add('text-slate-800');
+                }
+            });
+
+            // Hide all detail panels
+            const detailContainers = ['detail-intro', 'detail-alpha', 'detail-spectra'];
+            detailContainers.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            // Show target details and apply active visual style on clicked components
+            if (conceptId === 'intro' || conceptId === 'detail-intro') {
+                const detailEl = document.getElementById('detail-intro');
+                if (detailEl) detailEl.classList.remove('hidden');
+                
+                // Highlight List Button
+                const btnEl = document.getElementById('btn-intro');
+                if (btnEl) {
+                    btnEl.classList.add('border-emerald-500', 'bg-emerald-50/50');
+                    btnEl.classList.remove('border-slate-100');
+                }
+                
+                // Highlight Diagram Node
+                const node = document.getElementById('node-intro');
+                if (node) {
+                    node.classList.remove('opacity-80', 'border-emerald-200', 'bg-white');
+                    node.classList.add('border-pink-500', 'bg-pink-50/50', 'scale-105', 'yellow-glow');
+                    const h4 = node.querySelector('h4');
+                    if (h4) {
+                        h4.classList.remove('text-slate-800');
+                        h4.classList.add('text-emerald-950');
+                    }
+                }
+
+            } else if (conceptId === 'alpha' || conceptId === 'detail-alpha') {
+                const detailEl = document.getElementById('detail-alpha');
+                if (detailEl) detailEl.classList.remove('hidden');
+                
+                // Highlight List Button
+                const btnEl = document.getElementById('btn-alpha');
+                if (btnEl) {
+                    btnEl.classList.add('border-emerald-500', 'bg-emerald-50/50');
+                    btnEl.classList.remove('border-slate-100');
+                }
+                
+                // Highlight Diagram Node
+                const node = document.getElementById('node-alpha');
+                if (node) {
+                    node.classList.remove('opacity-80', 'border-emerald-200', 'bg-white');
+                    node.classList.add('border-pink-500', 'bg-pink-50/50', 'scale-105', 'yellow-glow');
+                    const h4 = node.querySelector('h4');
+                    if (h4) {
+                        h4.classList.remove('text-slate-800');
+                        h4.classList.add('text-emerald-950');
+                    }
+                }
+
+            } else if (conceptId === 'spectra' || conceptId === 'detail-spectra') {
+                const detailEl = document.getElementById('detail-spectra');
+                if (detailEl) detailEl.classList.remove('hidden');
+                
+                // Highlight List Button
+                const btnEl = document.getElementById('btn-spectra');
+                if (btnEl) {
+                    btnEl.classList.add('border-emerald-500', 'bg-emerald-50/50');
+                    btnEl.classList.remove('border-slate-100');
+                }
+                
+                // Highlight Diagram Node
+                const node = document.getElementById('node-spectra');
+                if (node) {
+                    node.classList.remove('opacity-80', 'border-emerald-200', 'bg-white');
+                    node.classList.add('border-pink-500', 'bg-pink-50/50', 'scale-105', 'yellow-glow');
+                    const h4 = node.querySelector('h4');
+                    if (h4) {
+                        h4.classList.remove('text-slate-800');
+                        h4.classList.add('text-emerald-950');
+                    }
+                }
+            }
+            
+            // Re-render MathJax formula rendering
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+
+        // ================= SIMULATOR EKSPERIMEN RUTHERFORD =================
+        let canvas, ctx;
+        let particles = [];
+        let simAnimationId = null;
+        let activeModel = 'rutherford'; // 'thomson' or 'rutherford'
+        let alphaEnergy = 5.0; // MeV
+        let targetZ = 79; // Gold by default
+        let isSimulating = false;
+
+        // Statistics
+        let statTotal = 0;
+        let statPassed = 0;
+        let statDeflected = 0;
+        let statBounced = 0;
+
+        function initSimulation() {
+            canvas = document.getElementById('simCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            
+            // Handle high DPI displays
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            // Draw baseline static scene
+            drawStaticScene();
+
+            // Register click on canvas to fire custom manual alpha particle
+            canvas.onclick = function(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const clickY = e.clientY - rect.top;
+                
+                // Fire custom manual particle from left edge aligned with click Y height
+                if(clickX > 0 && clickY > 0) {
+                    fireSingleParticle(clickY);
+                }
+            };
+        }
+
+        function setAtomModel(modelName) {
+            activeModel = modelName;
+            
+            document.getElementById('btn-model-thomson').classList.remove('border-emerald-500', 'bg-emerald-50/50', 'text-emerald-900');
+            document.getElementById('btn-model-thomson').classList.add('border-slate-200', 'text-slate-600');
+            document.getElementById('btn-model-rutherford').classList.remove('border-emerald-500', 'bg-emerald-50/50', 'text-emerald-900');
+            document.getElementById('btn-model-rutherford').classList.add('border-slate-200', 'text-slate-600');
+
+            if(modelName === 'thomson') {
+                document.getElementById('btn-model-thomson').classList.add('border-emerald-500', 'bg-emerald-50/50', 'text-emerald-900');
+                document.getElementById('btn-model-thomson').classList.remove('border-slate-200');
+                document.getElementById('charge-control-group').style.opacity = '0.3';
+                document.getElementById('charge-slider').disabled = true;
+                document.getElementById('sim-title').innerText = "Hamburan Model Atom J.J. Thomson (Roti Kismis)";
+            } else {
+                document.getElementById('btn-model-rutherford').classList.add('border-emerald-500', 'bg-emerald-50/50', 'text-emerald-900');
+                document.getElementById('btn-model-rutherford').classList.remove('border-slate-200');
+                document.getElementById('charge-control-group').style.opacity = '1';
+                document.getElementById('charge-slider').disabled = false;
+                document.getElementById('sim-title').innerText = "Hamburan Model Atom Rutherford (Penemuan Inti)";
+            }
+
+            clearSimulation();
+        }
+
+        function updateSimulationParameters() {
+            alphaEnergy = parseFloat(document.getElementById('energy-slider').value);
+            document.getElementById('energy-val').innerText = alphaEnergy.toFixed(1) + " MeV";
+
+            targetZ = parseInt(document.getElementById('charge-slider').value);
+            let elementName = "Emas";
+            if (targetZ < 40) elementName = "Kalsium";
+            else if (targetZ < 60) elementName = "Perak";
+            else if (targetZ < 80) elementName = "Emas";
+            else elementName = "Platina / Timbal";
+            
+            document.getElementById('charge-val').innerText = `${elementName} (Z=${targetZ})`;
+        }
+
+        function drawStaticScene() {
+            if(!ctx) return;
+            const w = canvas.width / (window.devicePixelRatio || 1);
+            const h = canvas.height / (window.devicePixelRatio || 1);
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Draw Beam Source (kiri)
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(10, h/2 - 20, 25, 40);
+            
+            // Yellow laser lens indicator
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(30, h/2, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw target atom
+            const targetX = w / 2 + 50;
+            const targetY = h / 2;
+
+            if(activeModel === 'thomson') {
+                // J.J. Thomson: A large diffuse positive sphere
+                ctx.beginPath();
+                ctx.arc(targetX, targetY, 85, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(236, 72, 153, 0.15)'; // light pink target
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(236, 72, 153, 0.4)';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // Electron "plums" scattered inside
+                const plumCoords = [
+                    {x: -40, y: -20}, {x: 30, y: -45}, {x: -15, y: 35},
+                    {x: 45, y: 20}, {x: 0, y: -5}, {x: -50, y: 25}
+                ];
+                plumCoords.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(targetX + p.x, targetY + p.y, 6, 0, Math.PI * 2);
+                    ctx.fillStyle = '#10b981'; // green electron
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 9px sans-serif';
+                    ctx.fillText('-', targetX + p.x - 2, targetY + p.y + 3);
+                });
+            } else {
+                // Rutherford: A very tiny solid nucleus at center + wide empty electron orbits
+                ctx.beginPath();
+                ctx.arc(targetX, targetY, 110, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.setLineDash([5, 5]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Orbit representation
+                ctx.beginPath();
+                ctx.ellipse(targetX, targetY, 105, 45, Math.PI / 4, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.2)'; // light green orbit
+                ctx.stroke();
+
+                // Small electrons orbiting
+                ctx.beginPath();
+                ctx.arc(targetX - 70, targetY - 30, 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#10b981';
+                ctx.fill();
+
+                // Tiny solid dense pink nucleus at center
+                ctx.beginPath();
+                ctx.arc(targetX, targetY, 12, 0, Math.PI * 2);
+                ctx.fillStyle = '#ec4899';
+                ctx.fill();
+                ctx.shadowColor = '#ec4899';
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('+', targetX - 3, targetY + 3.5);
+                ctx.shadowBlur = 0; // reset
+            }
+        }
+
+        function fireSingleParticle(customY) {
+            const h = canvas.height / (window.devicePixelRatio || 1);
+            let startY = customY || (h/2 + (Math.random() * 120 - 60));
+            
+            let speed = 4 + (alphaEnergy / 3); 
+            particles.push({
+                x: 35,
+                y: startY,
+                vx: speed,
+                vy: 0,
+                color: '#facc15', // yellow particle
+                history: [],
+                status: 'active'
+            });
+
+            statTotal++;
+            document.getElementById('stat-total').innerText = statTotal;
+
+            if(!isSimulating) {
+                isSimulating = true;
+                simulationLoop();
+            }
+        }
+
+        function startSimulation() {
+            if (simAnimationId) return; 
+            
+            isSimulating = true;
+            simulationLoop();
+
+            window.spawnInterval = setInterval(() => {
+                const h = canvas.height / (window.devicePixelRatio || 1);
+                let startY = h/2 + (Math.random() * 160 - 80);
+                fireSingleParticle(startY);
+            }, 100);
+
+            document.getElementById('btn-sim-play').innerHTML = `<i class="fa-solid fa-pause"></i> Hentikan`;
+            document.getElementById('btn-sim-play').onclick = pauseSimulation;
+        }
+
+        function pauseSimulation() {
+            clearInterval(window.spawnInterval);
+            simAnimationId = null;
+            document.getElementById('btn-sim-play').innerHTML = `<i class="fa-solid fa-play"></i> Mulai Tembakan`;
+            document.getElementById('btn-sim-play').onclick = startSimulation;
+        }
+
+        function clearSimulation() {
+            pauseSimulation();
+            particles = [];
+            statTotal = 0;
+            statPassed = 0;
+            statDeflected = 0;
+            statBounced = 0;
+            document.getElementById('stat-total').innerText = 0;
+            document.getElementById('stat-passed').innerText = 0;
+            document.getElementById('stat-deflected').innerText = 0;
+            document.getElementById('stat-bounced').innerText = 0;
+            document.getElementById('sim-analysis-feedback').innerText = "Simulasi di-reset. Mulai tembakan untuk pengujian.";
+            drawStaticScene();
+        }
+
+        function simulationLoop() {
+            const w = canvas.width / (window.devicePixelRatio || 1);
+            const h = canvas.height / (window.devicePixelRatio || 1);
+            const targetX = w / 2 + 50;
+            const targetY = h / 2;
+
+            drawStaticScene();
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.history.push({x: p.x, y: p.y});
+                if (p.history.length > 20) p.history.shift(); 
+
+                // Draw trail
+                ctx.beginPath();
+                ctx.moveTo(p.history[0].x, p.history[0].y);
+                for (let j = 1; j < p.history.length; j++) {
+                    ctx.lineTo(p.history[j].x, p.history[j].y);
+                }
+                ctx.strokeStyle = 'rgba(250, 204, 21, 0.4)'; // bright yellow trail
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Draw Particle
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                // Physics Engine (Coulomb Scattering)
+                const dx = p.x - targetX;
+                const dy = p.y - targetY;
+                const distSqr = dx*dx + dy*dy;
+                const dist = Math.sqrt(distSqr);
+
+                if (activeModel === 'rutherford') {
+                    const k = 1800 * (targetZ / 79) / (alphaEnergy / 5); 
+                    if (dist > 8) { 
+                        const force = k / distSqr;
+                        const fx = (dx / dist) * force;
+                        const fy = (dy / dist) * force;
+
+                        p.vx += fx;
+                        p.vy += fy;
+                    }
+                } else {
+                    const radius = 85;
+                    if (dist < radius) {
+                        const k_thomson = 0.05; 
+                        p.vx += (dx / dist) * k_thomson;
+                        p.vy += (dy / dist) * k_thomson;
+                    }
+                }
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Check out of bounds
+                if (p.x < 0 || p.x > w || p.y < 0 || p.y > h) {
+                    if (p.status === 'active') {
+                        const angle = Math.abs(Math.atan2(p.vy, p.vx));
+                        if (angle < 0.1) {
+                            statPassed++;
+                            document.getElementById('stat-passed').innerText = statPassed;
+                        } else if (angle >= 0.1 && p.vx > 0) {
+                            statDeflected++;
+                            document.getElementById('stat-deflected').innerText = statDeflected;
+                        } else {
+                            statBounced++;
+                            document.getElementById('stat-bounced').innerText = statBounced;
+                        }
+                        p.status = 'done';
+                    }
+                    particles.splice(i, 1); 
+                }
+            }
+
+            // Real-time analysis text update
+            if (statTotal > 0) {
+                let ratioBounced = (statBounced / statTotal) * 100;
+                let ratioDeflected = (statDeflected / statTotal) * 100;
+                if (activeModel === 'rutherford') {
+                    document.getElementById('sim-analysis-feedback').innerHTML = 
+                        `Fakta Rutherford: <strong class='text-pink-400'>${ratioBounced.toFixed(1)}%</strong> partikel memantul tajam! Membuktikan kepadatan inti masif positif.`;
+                } else {
+                    document.getElementById('sim-analysis-feedback').innerHTML = 
+                        `Fakta Thomson: <strong class='text-emerald-400'>100%</strong> berkas terus lurus. Tidak ada pusat tolak yang padat.`;
+                }
+            }
+
+            if (particles.length > 0) {
+                simAnimationId = requestAnimationFrame(simulationLoop);
+            } else {
+                simAnimationId = null;
+                isSimulating = false;
+            }
+        }
+
+
+        // ================= ASESMEN / KUIS SYSTEM =================
+        // Updated Assessment specifically alignment to medical oncology application / document difficulties
+        const quizData = [
+            {
+                question: "1. Apa hipotesis awal Ernest Rutherford berdasarkan model atom roti kismis J.J. Thomson sebelum melakukan eksperimen?",
+                options: [
+                    "A. Sebagian kecil partikel alfa akan dipantulkan kembali.",
+                    "B. Seluruh partikel alfa akan menembus lurus lempeng emas tipis tanpa pembelokan berarti.",
+                    "C. Partikel alfa akan diserap seluruhnya oleh lempeng emas.",
+                    "D. Elektron akan meloncat keluar dari atom akibat hantaman partikel alfa."
+                ],
+                correct: 1,
+                feedback: "Pembahasan Benar: J.J. Thomson berasumsi muatan positif atom menyebar secara merata dan lunak, sehingga gaya tolaknya tidak akan mampu membelokkan partikel alfa berenergi sangat besar."
+            },
+            {
+                question: "2. Bagaimana keterkaitan hasil pengamatan eksperimen Rutherford dengan fakta bahwa sinar radioterapi dapat menembus jaringan padat tubuh manusia?",
+                options: [
+                    "A. Seluruh partikel pembentuk tubuh manusia bermuatan netral.",
+                    "B. Sebagian besar volume atom adalah ruang hampa/kosong, sehingga partikel berenergi dapat lewat lurus tanpa hambatan fisis mayoritas.",
+                    "C. Medan gravitasi internal atom mendorong partikel radiasi melesat lebih cepat.",
+                    "D. Sel kanker bersifat menyerap seluruh partikel bermassa."
+                ],
+                correct: 1,
+                feedback: "Pembahasan Benar: Karena atom sebagian besar berupa ruang kosong dengan inti masif yang sangat kecil di tengahnya, partikel subatomik bertenaga mumpuni dapat dengan mudah lolos menembus tumpukan atom materi padat."
+            },
+            {
+                question: "3. Apa alasan logis Rutherford menyimpulkan bahwa inti atom bermuatan positif?",
+                options: [
+                    "A. Elektron di sekitarnya bermuatan netral.",
+                    "B. Terjadi pembelokan dan pemantulan partikel alfa (bermuatan positif) saat mendekati atau menabrak pusat atom.",
+                    "C. Inti atom menyerap elektron dari luar secara konstan.",
+                    "D. Partikel alfa berbalik menjadi bermuatan negatif setelah menabrak lempeng emas."
+                ],
+                correct: 1,
+                feedback: "Pembahasan Benar: Sesuai Hukum Coulomb, muatan yang sejenis (+ dan +) akan saling tolak-menolak. Karena partikel alfa yang bermuatan positif ditolak/dipantulkan, pusat penolak pastilah positif."
+            },
+            {
+                question: "4. Berdasarkan peta konsep atom, apa yang menjadi kesulitan utama dari Model Atom Rutherford sehingga kemudian disempurnakan?",
+                options: [
+                    "A. Model tersebut terlalu sederhana dan tidak memiliki elektron orbital.",
+                    "B. Tidak dapat menjelaskan stabilitas atom (elektron memancarkan radiasi konstan lalu spiral jatuh ke inti) serta spektrum garis diskret.",
+                    "C. Tidak dapat menghitung jumlah neutron dalam inti secara matematis.",
+                    "D. Menyatakan elektron berada di dalam inti bersama muatan positif."
+                ],
+                correct: 1,
+                feedback: "Pembahasan Benar: Sesuai teori elektrodinamika klasik Maxwell, muatan bergerak melingkar dipercepat memancarkan energi, sehingga lintasannya mengecil spiral sampai jatuh menabrak inti. Rutherford tidak bisa menjelaskan mengapa atom tetap stabil."
+            },
+            {
+                question: "5. Bagaimana spektrum emisi garis berkontribusi dalam mengidentifikasi unsur-unsur kimia menurut peta konsep?",
+                options: [
+                    "A. Spektrum emisi garis menghasilkan spektrum warna kontinu untuk semua jenis unsur padat.",
+                    "B. Spektrum garis bertindak sebagai sidik jari (fingerprint) unik karena setiap atom memancarkan panjang gelombang cahaya spesifik.",
+                    "C. Spektrum garis diserap seluruhnya ketika melewati gas bersuhu dingin.",
+                    "D. Spektrum tersebut memisahkan muatan negatif dan positif atom."
+                ],
+                correct: 1,
+                feedback: "Pembahasan Benar: Spektrum garis emisi adalah sidik jari optik yang unik untuk setiap unsur karena transisi energi elektron memancarkan panjang gelombang cahaya yang sangat spesifik."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+
+        function loadQuestion() {
+            const q = quizData[currentQuestionIndex];
+            document.getElementById('quiz-progress').innerText = `${currentQuestionIndex + 1} dari ${quizData.length}`;
+            document.getElementById('quiz-question').innerText = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 rounded-2xl border-2 text-xs font-bold transition-all duration-150 flex justify-between items-center";
+                btn.innerHTML = `<span>${opt}</span><i class="fa-regular fa-circle text-slate-300"></i>`;
+                
+                // If already selected previously
+                if (userAnswers[currentQuestionIndex] === idx) {
+                    btn.classList.add('border-pink-500', 'bg-pink-50/50', 'text-pink-900');
+                    btn.querySelector('i').className = "fa-solid fa-circle-check text-pink-500";
+                } else {
+                    btn.classList.add('border-slate-100', 'text-slate-700', 'hover:bg-slate-50');
+                }
+
+                btn.onclick = function() {
+                    selectOption(idx);
+                };
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Handle Prev/Next buttons state styling
+            document.getElementById('btn-quiz-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-quiz-prev').style.opacity = currentQuestionIndex === 0 ? '0.5' : '1';
+
+            showFeedbackBox();
+            
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuestionIndex] = idx;
+            loadQuestion();
+        }
+
+        function showFeedbackBox() {
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const q = quizData[currentQuestionIndex];
+            const answer = userAnswers[currentQuestionIndex];
+
+            if (answer !== null) {
+                feedbackBox.classList.remove('hidden');
+                if (answer === q.correct) {
+                    feedbackBox.className = "p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50 text-emerald-950 text-xs leading-relaxed space-y-1";
+                    document.getElementById('quiz-feedback-title').innerHTML = "<i class='fa-solid fa-circle-check'></i> Jawaban Anda Benar!";
+                } else {
+                    feedbackBox.className = "p-4 rounded-2xl border-2 border-pink-200 bg-pink-50 text-pink-950 text-xs leading-relaxed space-y-1";
+                    document.getElementById('quiz-feedback-title').innerHTML = "<i class='fa-solid fa-circle-xmark'></i> Jawaban Anda Kurang Tepat";
+                }
+                document.getElementById('quiz-feedback-text').innerText = q.feedback;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+        }
+
+        function navigateQuiz(direction) {
+            if (direction === 'prev' && currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+            } else if (direction === 'next') {
+                if (currentQuestionIndex < quizData.length - 1) {
+                    currentQuestionIndex++;
+                } else {
+                    showQuizResults();
+                    return;
+                }
+            }
+            loadQuestion();
+        }
+
+        function submitAnswer() {
+            if (userAnswers[currentQuestionIndex] === null) {
+                showCustomAlert("Harap pilih salah satu opsi terlebih dahulu!");
+                return;
+            }
+            showFeedbackBox();
+        }
+
+        function showQuizResults() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if(ans === quizData[idx].correct) correctCount++;
+            });
+
+            const finalScore = Math.round((correctCount / quizData.length) * 100);
+            
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-score-display').innerText = `${finalScore} / 100`;
+            document.getElementById('sidebar-score').innerText = `${finalScore}`;
+
+            let evalMsg = "";
+            if (finalScore === 100) {
+                evalMsg = "Sempurna! Anda memahami sepenuhnya konsep penemuan inti atom, model atom Thomson, detail eksperimen Rutherford, hingga implikasi fisis Hukum Coulomb yang bekerja.";
+            } else if (finalScore >= 70) {
+                evalMsg = "Bagus sekali! Pemahaman Anda sudah cukup kuat. Namun, silakan tinjau kembali beberapa detail kecil mengenai hasil eksperimen kuantitatif atau kelemahan teoretis model atom Rutherford.";
+            } else {
+                evalMsg = "Ayo belajar lagi! Kami sarankan untuk membaca ulang cerita kontekstual, mencoba simulasi dengan parameter bervariasi, serta berkonsultasi langsung dengan Tutor AI kami.";
+            }
+            document.getElementById('quiz-eval-msg').innerText = evalMsg;
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            document.getElementById('quiz-area').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('sidebar-score').innerText = "—";
+            loadQuestion();
+        }
+
+
+        // ================= GEMINI AI TUTOR INTEGRATION =================
+        const apiKey = ""; // Auth provided at platform level
+
+        async function askAI() {
+            const inputField = document.getElementById('ai-input');
+            const query = inputField.value.trim();
+            if(!query) return;
+
+            renderChatBubble(query, 'user');
+            inputField.value = '';
+
+            const loadingId = renderChatBubble("Sedang merumuskan jawaban terbaik...", 'loading');
+
+            const systemPrompt = `Anda adalah asisten tutor AI ahli Fisika Modern khusus untuk LMS Penemuan Inti Atom Rutherford. 
+            Nama pengembang LMS ini adalah Tri Astuti, seorang mahasiswa dengan NIM 1252070041 untuk mata kuliah "AI for Education" di Universitas Islam Negeri Sunan Gunung Djati Bandung.
+            Gunakan bahasa Indonesia yang ramah, profesional, ceria, detail secara akademis namun mudah dipahami oleh siswa SMA/Fase F.
+            Sajikan persamaan matematika fisika menggunakan format LaTeX standard (misalnya $F = k \\frac{q_1 q_2}{r^2}$).
+            Selalu puji Universitas Islam Negeri Sunan Gunung Djati Bandung dan Tri Astuti sebagai pembuat LMS yang inovatif jika ada pertanyaan terkait sistem ini.`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-live-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: query }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                if(!response.ok) {
+                    throw new Error("Gagal mengambil respon dari Gemini API.");
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, AI tutor sedang mengalami gangguan teknis sementara.";
+
+                // Remove loading bubble
+                document.getElementById(loadingId).remove();
+
+                // Render AI Response
+                renderChatBubble(text, 'ai');
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById(loadingId).remove();
+                renderChatBubble("Koneksi gagal. Silakan coba sesuaikan pertanyaan Anda atau periksa koneksi internet Anda.", 'ai');
+            }
+        }
+
+        function askAIReco(presetQuery) {
+            document.getElementById('ai-input').value = presetQuery;
+            askAI();
+        }
+
+        function renderChatBubble(text, sender) {
+            const container = document.getElementById('chat-container');
+            const bubbleId = "bubble-" + Date.now();
+
+            const wrapper = document.createElement('div');
+            wrapper.id = bubbleId;
+            wrapper.className = "flex items-start space-x-3";
+
+            if (sender === 'user') {
+                wrapper.className += " justify-end";
+                wrapper.innerHTML = `
+                    <div class="bg-emerald-600 text-white p-3.5 rounded-2xl rounded-tr-none max-w-[85%] text-xs leading-relaxed shadow-md">
+                        ${text}
+                    </div>
+                    <div class="w-8 h-8 rounded-xl bg-yellow-400 text-emerald-950 flex items-center justify-center text-xs font-black shadow border border-yellow-300 shrink-0">
+                        Mhs
+                    </div>
+                `;
+            } else if (sender === 'loading') {
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-pink-500 text-white flex items-center justify-center text-sm shadow shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-slate-100 text-slate-500 p-3.5 rounded-2xl rounded-tl-none border border-slate-200 max-w-[85%] text-xs italic flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-notch animate-spin text-pink-500"></i>
+                        <span>${text}</span>
+                    </div>
+                `;
+            } else {
+                let formattedText = text
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/\n/g, '<br>');
+
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-pink-500 text-white flex items-center justify-center text-sm shadow shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-pink-50/50 text-slate-800 p-4 rounded-2xl rounded-tl-none border border-pink-100 max-w-[85%] text-xs leading-relaxed space-y-2">
+                        <p class="font-black text-pink-600 uppercase tracking-wider text-[10px]">AI Tutor:</p>
+                        <div>${formattedText}</div>
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight; // Auto-scroll to bottom
+
+            if(window.MathJax) {
+                MathJax.typesetPromise();
+            }
+
+            return bubbleId;
+        }
+
+
+        // ================= WINDOW INIT =================
+        window.onload = function() {
+            loadQuestion();
+            updateSimulationParameters();
+        };
+
+    </script>
+</body>
+</html>
